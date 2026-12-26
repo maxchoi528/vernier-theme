@@ -5,13 +5,13 @@
 **A precision industrial instrument theme for Obsidian.**  
 Matte hardware finishes, calibrated dot-matrix grids, monospaced keycap tags, and signal-vermilion status pips.
 
-[![Version](https://img.shields.io/badge/version-1.0.0-c13817?style=flat-square)](https://github.com/maxchoi528/vernier-theme/releases/tag/1.0.0)
+[![Version](https://img.shields.io/badge/version-1.1.0-c13817?style=flat-square)](https://github.com/maxchoi528/vernier-theme/releases/tag/1.1.0)
 [![Obsidian](https://img.shields.io/badge/Obsidian-1.5%2B-31353c?style=flat-square)](https://obsidian.md/)
 [![Modes](https://img.shields.io/badge/modes-Light%20%26%20Dark-246646?style=flat-square)](#presets)
 [![Style Settings](https://img.shields.io/badge/Style%20Settings-19%20controls-23508e?style=flat-square)](#customization)
 [![License](https://img.shields.io/badge/license-MIT-44413b?style=flat-square)](LICENSE)
 
-[Preview](#preview) · [Presets](#presets) · [Installation](#installation) · [Customization](#customization) · [Plugins](#plugin-compatibility) · [Accessibility](#accessibility)
+[Preview](#preview) | [Presets](#presets) | [Installation](#installation) | [Customization](#customization) | [Plugins](#plugin-compatibility) | [Accessibility](#accessibility)
 
 <br>
 
@@ -77,7 +77,7 @@ Extended task checkboxes: `[ ]` `[x]` `[!]` `[?]` `[/]` `[-]` `[>]` `[<]` `[*]` 
 
 ## Plugin Compatibility
 
-Style Settings · Dataview · Obsidian Bases · Kanban · Calendar · Canvas · Graph.
+Style Settings, Dataview, Obsidian Bases, Kanban, Calendar, Canvas, Graph.
 
 ---
 

@@ -35,9 +35,9 @@ settings:
     default-light: '#c13817'
     default-dark: '#ff7247'
   -
-    id: vn-no-dot-grid
-    title: Hide Calibration Dot Matrix
-    description: Use a solid matte canvas without subtle dot-grid marks.
+    id: vn-show-dot-grid
+    title: Show Calibration Dot Matrix
+    description: Optional subtle dot-grid texture on note pages (off by default for calm reading).
     type: class-toggle
     default: false
   -
@@ -208,7 +208,7 @@ settings:
 */
 
 /* ============================================================================
- * Vernier v1.0.0 — Precision Industrial Instrument Theme for Obsidian
+ * Vernier v1.1.0 — Precision Industrial Instrument Theme for Obsidian
  * Inspired by tactile matte hardware, drafting instruments & Braun geometry:
  *   - 2-4px machined radii, 1px hairline calibration grids, subtle dot-matrix canvas
  *   - Monospace metadata labels, top-pip signal tabs, recessed LCD properties
@@ -284,7 +284,7 @@ body.vn-cjk-spacing { --line-height-normal: calc(var(--vn-line-height, 1.6) + 0.
   --color-base-50: #78746a; --color-base-60: #59554d; --color-base-70: #44413b; --color-base-100: #181715;
 
   --color-red: #b52f24;    --color-red-rgb: 181, 47, 36;
-  --color-orange: #b84a16; --color-orange-rgb: 184, 74, 22;
+  --color-orange: #9c3b0e; --color-orange-rgb: 156, 59, 14;
   --color-yellow: #84600e; --color-yellow-rgb: 132, 96, 14;
   --color-green: #246646;  --color-green-rgb: 36, 102, 70;
   --color-cyan: #185e6e;   --color-cyan-rgb: 24, 94, 110;
@@ -450,7 +450,7 @@ body.vn-cjk-spacing { --line-height-normal: calc(var(--vn-line-height, 1.6) + 0.
 /* --- 2. Additional Hardware Finishes --- */
 .theme-light.vn-scheme-ceramic {
   --vn-accent-color: #1c57b8; --interactive-accent-hover: #14428e;
-  --color-base-00: #ffffff; --color-base-05: #f3f4f6; --color-base-10: #ebedf0; --color-base-20: #e3e6ea; --color-base-30: #cbd0d7; --color-base-35: #b6bdc6; --color-base-60: #555e6b; --color-base-70: #3d4550; --color-base-100: #15181c;
+  --color-base-00: #fafaf8; --color-base-05: #f3f4f6; --color-base-10: #ebedf0; --color-base-20: #e3e6ea; --color-base-30: #cbd0d7; --color-base-35: #b6bdc6; --color-base-60: #555e6b; --color-base-70: #3d4550; --color-base-100: #15181c;
 }
 .theme-dark.vn-scheme-ceramic {
   --vn-accent-color: #63c5e6; --interactive-accent-hover: #8bd7f0;
@@ -481,10 +481,10 @@ body.vn-cjk-spacing { --line-height-normal: calc(var(--vn-line-height, 1.6) + 0.
   --color-base-00: #0c0c0d; --color-base-05: #121214; --color-base-10: #17171a; --color-base-20: #1b1b1e; --color-base-25: #242428; --color-base-30: #323238; --color-base-35: #414149; --color-base-60: #888891; --color-base-70: #b0b0b8; --color-base-100: #ededef;
 }
 
-/* --- 3. Calibration Dot Matrix Canvas --- */
-body:not(.vn-no-dot-grid) .markdown-reading-view,
-body:not(.vn-no-dot-grid) .markdown-source-view.mod-cm6,
-body:not(.vn-no-dot-grid) .vn-grid-surface {
+/* --- 3. Calibration Dot Matrix Canvas (Opt-In Only for Calm Reading) --- */
+body.vn-show-dot-grid .markdown-reading-view,
+body.vn-show-dot-grid .markdown-source-view.mod-cm6,
+body.vn-show-dot-grid .vn-grid-surface {
   background-color: var(--background-primary);
   background-image: radial-gradient(var(--vn-dot-color) 1px, transparent 1px);
   background-size: 20px 20px;
@@ -508,13 +508,13 @@ body:not(.vn-no-dot-grid) .vn-grid-surface {
   margin-bottom: 14px;
 }
 
-.markdown-rendered h1, .HyperMD-header-1 { font-family: var(--h1-font); font-size: var(--h1-size); font-weight: 700; letter-spacing: -0.024em; }
-.markdown-rendered h2, .HyperMD-header-2 { font-family: var(--h2-font); font-size: var(--h2-size); font-weight: 650; letter-spacing: -0.015em; display: flex; align-items: center; gap: 8px; }
-.markdown-rendered h2::before { content: ""; width: 6px; height: 6px; background: var(--interactive-accent); border-radius: 50%; flex-shrink: 0; }
-.markdown-rendered h3, .HyperMD-header-3 { font-size: var(--h3-size); font-weight: 650; }
-.markdown-rendered h4, .HyperMD-header-4 { font-family: var(--vn-font-mono); font-size: 0.88em; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.markdown-rendered h1, .HyperMD-header-1 { font-family: var(--h1-font); font-size: var(--h1-size); font-weight: 700; letter-spacing: -0.024em; text-wrap: balance; }
+.markdown-rendered h2, .HyperMD-header-2 { font-family: var(--h2-font); font-size: var(--h2-size); font-weight: 650; letter-spacing: -0.015em; text-wrap: balance; }
+.markdown-rendered h3, .HyperMD-header-3 { font-size: var(--h3-size); font-weight: 650; text-wrap: balance; }
+.markdown-rendered h4, .HyperMD-header-4 { font-family: var(--vn-font-mono); font-size: 0.9em; font-weight: 600; color: var(--text-muted); }
 .markdown-rendered h5, .HyperMD-header-5 { font-size: var(--h5-size); color: var(--text-muted); }
-.markdown-rendered h6, .HyperMD-header-6 { font-family: var(--vn-font-mono); font-size: 0.76em; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-faint); }
+.markdown-rendered h6, .HyperMD-header-6 { font-family: var(--vn-font-mono); font-size: 0.8em; font-weight: 500; color: var(--text-faint); }
+.markdown-rendered p { text-wrap: pretty; }
 
 .markdown-rendered a.internal-link {
   color: var(--link-color);
@@ -540,8 +540,6 @@ body:not(.vn-no-dot-grid) .vn-grid-surface {
   font-family: var(--vn-font-mono);
   font-size: 0.78em;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   background: var(--background-primary-alt);
   color: var(--text-normal);
   border: 1px solid var(--background-modifier-border);
@@ -604,29 +602,25 @@ body:not(.vn-no-lcd-props) .metadata-container {
   border-collapse: collapse;
   width: 100%;
   margin: 1.1em 0;
-  border: 1px solid var(--background-modifier-border);
+  border-top: 1.5px solid var(--background-modifier-border-hover);
+  border-bottom: 1.5px solid var(--background-modifier-border-hover);
   font-variant-numeric: tabular-nums;
   font-size: 0.9em;
 }
 .markdown-rendered thead th {
   font-family: var(--vn-font-mono);
-  font-size: 0.78em;
+  font-size: 0.8em;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   text-align: left;
   padding: 7px 10px;
   background: var(--background-secondary);
   color: var(--text-muted);
   border-bottom: 1px solid var(--background-modifier-border-hover);
-  border-right: 1px solid var(--divider-color);
 }
 .markdown-rendered td {
   padding: 6.5px 10px;
   border-bottom: 1px solid var(--divider-color);
-  border-right: 1px solid var(--divider-color);
 }
-.markdown-rendered th:last-child, .markdown-rendered td:last-child { border-right: none; }
 .markdown-rendered tbody tr:last-child td { border-bottom: none; }
 body.vn-table-striped .markdown-rendered tbody tr:nth-child(even) td { background: var(--background-primary-alt); }
 .markdown-rendered tbody tr:hover td { background: var(--background-modifier-hover); }
@@ -645,10 +639,8 @@ body.vn-table-striped .markdown-rendered tbody tr:nth-child(even) td { backgroun
   align-items: center;
   gap: 7px;
   font-family: var(--vn-font-mono);
-  font-size: 0.8em;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 0.84em;
+  font-weight: 650;
   color: rgb(var(--callout-color));
 }
 body.vn-callout-lcd .callout { background: color-mix(in srgb, rgb(var(--callout-color)) 9%, var(--background-primary-alt)); border-color: color-mix(in srgb, rgb(var(--callout-color)) 32%, var(--background-modifier-border)); }
@@ -723,4 +715,4 @@ body.vn-density-spacious .nav-file-title, body.vn-density-spacious .nav-folder-t
 body:not(.vn-default-focus) :focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; border-radius: var(--radius-s); }
 .is-mobile:not(.vn-compact-mobile) .nav-file-title, .is-mobile:not(.vn-compact-mobile) .clickable-icon { min-height: 42px; display: flex; align-items: center; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms; transition-duration: 0.01ms; } }
-@media print { .workspace-ribbon, .workspace-split.mod-left-split, .workspace-split.mod-right-split, .status-bar { display: none; } body, .markdown-reading-view { background: #ffffff; background-image: none; color: #111111; } }
+@media print { .workspace-ribbon, .workspace-split.mod-left-split, .workspace-split.mod-right-split, .status-bar { display: none; } body, .markdown-reading-view { background: var(--color-base-00); background-image: none; color: var(--color-base-100); } }
