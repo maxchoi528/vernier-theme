@@ -92,3 +92,4 @@ Style Settings · Dataview · Obsidian Bases · Kanban · Calendar · Canvas · 
 
 - See [CONTRIBUTING.md](CONTRIBUTING.md) or open an issue on GitHub.
 - Licensed under [MIT](LICENSE).
+- Optional support: [Buy Max a coffee on Ko-fi](https://ko-fi.com/hearthcraft).
